@@ -20,13 +20,32 @@ Repositório: https://github.com/joaogabrielmonte/trainingking
 
 ## Como rodar o projeto
 
-Requisitos: PHP 8.2+, Composer, Node.js.
+### Via Docker (recomendado para continuar o desenvolvimento em outra máquina)
+
+Requisitos: Docker Desktop (ou Docker + Docker Compose no Linux/WSL2) e Composer instalado localmente só para o primeiro `composer install` (que baixa o Laravel Sail).
+
+```bash
+composer install
+cp .env.example .env
+./vendor/bin/sail up -d
+./vendor/bin/sail artisan key:generate
+./vendor/bin/sail artisan migrate
+./vendor/bin/sail npm install
+./vendor/bin/sail npm run build
+```
+
+O `.env.example` já vem configurado para usar o serviço `pgsql` definido no `compose.yaml`. O painel administrativo fica disponível em `http://localhost/admin`.
+
+Para o dia a dia, use `./vendor/bin/sail` no lugar de `php artisan`/`composer`/`npm` (ex: `./vendor/bin/sail artisan migrate`, `./vendor/bin/sail composer require ...`).
+
+### Sem Docker (PHP local)
+
+Requisitos: PHP 8.2+, Composer, Node.js, e um Postgres acessível (ajuste as variáveis `DB_*` no `.env` para apontar para ele).
 
 ```bash
 composer install
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite
 php artisan migrate
 npm install
 npm run build
